@@ -1,12 +1,22 @@
-import { Array as Arr, Duration, Effect, Option, Schedule } from "effect";
+import { Array as Arr, Duration, Effect, Option } from "effect";
 
 import { SqlClient } from "./client";
 
 /**
  * SQLite Cloud (free tier) ngủ sau ~12 giờ không có truy vấn.
- * Job này gửi 1 truy vấn đọc rất nhẹ mỗi 11 giờ để giữ node luôn thức.
+ * Job này gửi 1 truy vấn đọc rất nhẹ sau mỗi khoảng chờ ngẫu nhiên 9–11 giờ để giữ node luôn thức.
  */
-export const KEEP_ALIVE_INTERVAL = Duration.hours(11);
+export const KEEP_ALIVE_MIN_DELAY = Duration.hours(9);
+export const KEEP_ALIVE_MAX_DELAY = Duration.hours(11);
+
+/** Đổi số ngẫu nhiên trong [0, 1) thành khoảng chờ trong [9 giờ, 11 giờ], làm tròn theo phút. */
+export const nextKeepAliveDelay = (random: number): Duration.Duration => {
+  const minMinutes = Duration.toMinutes(KEEP_ALIVE_MIN_DELAY);
+  const spanMinutes = Duration.toMinutes(KEEP_ALIVE_MAX_DELAY) - minMinutes;
+  const clamped = Math.min(Math.max(random, 0), 1);
+  const offset = Math.min(spanMinutes, Math.floor(clamped * (spanMinutes + 1)));
+  return Duration.minutes(minMinutes + offset);
+};
 
 export interface KeepAliveQuery {
   readonly strings: TemplateStringsArray;
@@ -60,6 +70,13 @@ export const keepAliveTick = (random: () => number = Math.random) =>
     Effect.ignore,
   );
 
-/** Chạy 1 lần ngay khi khởi động, sau đó lặp lại mỗi `interval`. */
-export const keepAliveJob = (interval: Duration.Input = KEEP_ALIVE_INTERVAL) =>
-  keepAliveTick().pipe(Effect.repeat(Schedule.spaced(interval)), Effect.asVoid);
+/** Ping ngay khi khởi động, sau đó mỗi lần chờ một khoảng ngẫu nhiên mới trong 9–11 giờ. */
+export const keepAliveJob = (random: () => number = Math.random) =>
+  Effect.forever(
+    Effect.gen(function* () {
+      yield* keepAliveTick(random);
+      const delay = nextKeepAliveDelay(random());
+      yield* Effect.logInfo(`[sql-keep-alive] next ping in ${Duration.format(delay)}`);
+      yield* Effect.sleep(delay);
+    }),
+  );
