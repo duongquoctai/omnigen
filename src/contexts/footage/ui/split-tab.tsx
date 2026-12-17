@@ -303,7 +303,7 @@ export function SplitTab({
 
   const classifiedCount = state.shots.filter((s) => s._tag === "ClassifiedShot").length;
   const busyMessage = isDetecting
-    ? "Đang phân tích khung hình và dò điểm chuyển cảnh bằng AI (PySceneDetect)..."
+    ? "Đang phân tích khung hình và dò điểm chuyển cảnh bằng AI..."
     : isExportingZip
       ? "Đang cắt cảnh bằng FFmpeg và đóng gói file ZIP 5 folder..."
       : isSavingFolder
