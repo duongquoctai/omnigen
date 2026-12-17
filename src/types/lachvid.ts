@@ -10,74 +10,6 @@ export const DEFAULT_CATEGORY_MIN_DURATIONS: CategoryMinDurations = {
   end: 4.0,
 };
 
-/**
- * Nếu thời lượng gốc của shot ngắn hơn số giây tối thiểu của Category,
- * tự động giảm speed (slow-motion) để kéo dài cho đủ số giây tối thiểu.
- * Nếu thời lượng gốc >= số giây tối thiểu, giữ nguyên 1 clip với speed = 1.
- */
-export function computeShotSpeedForMinDuration(rawDuration: number, minDuration: number): number {
-  if (rawDuration <= 0.05 || minDuration <= 0.05) return 1;
-  if (rawDuration >= minDuration) return 1;
-  const calculated = rawDuration / minDuration;
-  return Math.max(0.1, Math.round(calculated * 1000) / 1000);
-}
-
-export const SHOT_CATEGORIES: {
-  id: ShotCategory;
-  label: string;
-  hotkey: string;
-  color: string;
-  badgeClass: string;
-  description: string;
-  defaultMinSeconds: number;
-}[] = [
-  {
-    id: "open",
-    label: "1. Open",
-    hotkey: "1",
-    color: "#f43f5e",
-    badgeClass: "bg-rose-500/20 text-rose-300 border-rose-500/40",
-    description: "Mở đầu, cầm hộp, giới thiệu tên sản phẩm",
-    defaultMinSeconds: 5.8,
-  },
-  {
-    id: "product",
-    label: "2. Product",
-    hotkey: "2",
-    color: "#3b82f6",
-    badgeClass: "bg-blue-500/20 text-blue-300 border-blue-500/40",
-    description: "Cận cảnh chai/lọ, bao bì sản phẩm",
-    defaultMinSeconds: 3.0,
-  },
-  {
-    id: "texture",
-    label: "3. Texture",
-    hotkey: "3",
-    color: "#eab308",
-    badgeClass: "bg-amber-500/20 text-amber-300 border-amber-500/40",
-    description: "Chất kem trên tay, swatch chất sản phẩm",
-    defaultMinSeconds: 4.0,
-  },
-  {
-    id: "apply",
-    label: "4. Apply / Use",
-    hotkey: "4",
-    color: "#10b981",
-    badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
-    description: "Thoa lên mặt, quá trình sử dụng thực tế",
-    defaultMinSeconds: 4.0,
-  },
-  {
-    id: "end",
-    label: "5. End (CTA)",
-    hotkey: "5",
-    color: "#a855f7",
-    badgeClass: "bg-purple-500/20 text-purple-300 border-purple-500/40",
-    description: "Kết quả trên da, cầm sản phẩm chốt đơn",
-    defaultMinSeconds: 4.0,
-  },
-];
-
 export interface ZvidCropParams {
   x: number;
   y: number;
@@ -387,12 +319,6 @@ export interface ProjectSharePermissions {
   mix: ModulePermissionConfig;
   history: ModulePermissionConfig;
 }
-
-export const DEFAULT_SHARE_PERMISSIONS: ProjectSharePermissions = {
-  split: { enabled: true, actions: ["view", "export"] },
-  mix: { enabled: true, actions: ["view", "export"] },
-  history: { enabled: true, actions: ["view", "export"] },
-};
 
 export interface ResourceShare {
   id: string;

@@ -315,7 +315,7 @@ export const planMix: PlanMix = (cmd) =>
   });
 ```
 
-Hàm `planDiverse` (thay [planner.ts](file:///home/taidq/Projects/lachvid/src/lib/planner.ts)) là hàm thuần nhận `seed` trong `rules`, nên cùng input luôn ra cùng output. Đây là phần cần test kỹ nhất.
+Hàm `planDiverse` (thay `src/lib/planner.ts` cũ, đã xoá) là hàm thuần nhận `seed` trong `rules`, nên cùng input luôn ra cùng output. Đây là phần cần test kỹ nhất.
 
 ### 6.3 Ví dụ nhỏ hơn: tách shot
 

@@ -9,9 +9,7 @@ export const BASE_SESSIONS_DIR = path.join(os.tmpdir(), "lachvid_sessions");
 
 // Legacy support if needed
 export const DATA_DIR = path.join(process.cwd(), "data");
-export const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
 export const OUTPUTS_DIR = path.join(DATA_DIR, "outputs");
-export const STATE_FILE = path.join(DATA_DIR, "project_state.json");
 
 export const SESSION_TTL_MS = 30 * 60 * 1000; // 30 minutes
 const envMaxStorageMb = Number(process.env.MAX_STORAGE_MB);
@@ -52,12 +50,6 @@ export function ensureSessionDirs(sessionId: string): SessionPaths {
     }
   }
   return paths;
-}
-
-export function ensureDataDirs() {
-  if (!fs.existsSync(BASE_SESSIONS_DIR)) {
-    fs.mkdirSync(BASE_SESSIONS_DIR, { recursive: true });
-  }
 }
 
 export function getInitialState(): ProjectState {

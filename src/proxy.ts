@@ -11,7 +11,6 @@ export async function proxy(req: NextRequest) {
 
   if (
     pathname.startsWith("/_next") ||
-    pathname.startsWith("/api/auth") ||
     pathname.startsWith("/favicon.ico") ||
     pathname.startsWith("/icon.svg") ||
     pathname.startsWith("/fonts") ||
